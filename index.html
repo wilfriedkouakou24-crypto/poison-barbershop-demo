@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CHANGE META TAGS FOR SEO -->
+    <title>POISON BARBERSHOP | Premium Barbershop</title>
+    <meta name="description" content="Premium barbershop offering classic cuts, fades, and hot towel shaves.">
+
+    <!-- Google Fonts: Bebas Neue (Headings) & Montserrat (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (Lightweight Icon Library) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CLIENT CUSTOMIZATION SYSTEM (COLORS & FONTS)
+           Change these variables to instantly rebrand the entire website.
+           ========================================================================== */
+        :root {
+            /* Brand Colors */
+            --primary: #ffffff;       /* Main Accent Color (Default: Luxury Gold) */
+            --primary-hover: #cccccc; /* Button Hover Color */
+            
+            /* Background Colors */
+            --bg-base: #000000;       /* Deepest background (Main site body) */
+            --bg-surface: #0a0a0a;    /* Slightly lighter background (Sections) */
+            --bg-card: #111111;       /* Card backgrounds */
+            
+            /* Typography Colors */
+            --text-main: #ffffff;     /* Main text (Headings, titles) */
+            --text-muted: #a0a0a0;    /* Secondary text (Paragraphs, subtitles) */
+            --text-dark: #000000;     /* Text on primary colored backgrounds (Buttons) */
+            
+            /* Fonts */
+            --font-heading: 'Bebas Neue', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+
+            /* Spacing */
+            --section-padding: 100px 5%;
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==========================================================================
+           3. UI COMPONENTS
+           ========================================================================== */
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background-color: var(--primary);
+            color: var(--text-dark);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--text-dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           4. LAYOUT SECTIONS
+           ========================================================================== */
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--text-main);
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 5%;
+            background: url('https://i.postimg.cc/G2XBsy2H/Screenshot-2026-03-17-at-12-46-18-AM.png') center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.2) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .hero-contact i {
+            color: var(--primary);
+        }
+
+        /* Services Section */
+        .services {
+            padding: var(--section-padding);
+            background-color: var(--bg-surface);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-icon {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about {
+            padding: var(--section-padding);
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--primary);
+            z-index: -1;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .signature {
+            font-family: 'Brush Script MT', cursive; /* Optional: adds a nice touch */
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-top: 30px;
+        }
+
+        /* Gallery / Before & After */
+        .gallery {
+            padding: var(--section-padding);
+            background-color: var(--bg-surface);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-overlay i {
+            color: var(--primary);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: var(--section-padding);
+            background-color: var(--bg-base);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .test-card {
+            background-color: var(--bg-surface-light);
+            padding: 40px;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .stars i {
+            fill: var(--primary);
+        }
+
+        .test-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .test-author {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        /* Booking CTA */
+        .booking-cta {
+            padding: 120px 5%;
+            text-align: center;
+            background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,0.9)), url('https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+        }
+
+        .booking-cta h2 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .booking-cta p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Location & Hours */
+        .location {
+            padding: var(--section-padding);
+            background-color: var(--bg-surface);
+            display: flex;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .loc-info {
+            flex: 1;
+        }
+
+        .loc-info h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .info-block {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .info-block i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .info-block h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .info-block p {
+            color: var(--text-muted);
+        }
+
+        .loc-map {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .loc-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) invert(92%) contrast(83%); /* Dark mode map styling */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 60px 5% 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--bg-surface-light);
+            border-radius: 50%;
+            color: var(--text-main);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--text-dark);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+        }
+
+        /* ==========================================================================
+           5. RESPONSIVE DESIGN (MOBILE FIRST APPROACH OVERRIDES)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .about, .location {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 4.5rem;
+            }
+            .section-header h2 {
+                font-size: 3rem;
+            }
+            .about-image img {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-surface);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                gap: 20px;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.3s ease-in-out;
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .booking-cta h2 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav id="navbar">
+        <!-- CHANGE LOGO TEXT -->
+        <a href="#" class="logo">POISON <span>BARBERSHOP</span></a>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#location">Contact</a>
+        </div>
+
+        <!-- CHANGE BOOKING LINK -->
+        <a href="#book" class="btn btn-outline" style="display: none; /* Hidden on mobile by default */">Book Now</a>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+            <!-- CHANGE HEADLINE AND SUBHEADLINE -->
+            <h1>Clean Cuts.<br>Sharp Style.</h1>
+            <p>Experience the lost art of traditional barbering with modern precision. Premium grooming for the modern gentleman.</p>
+            
+            <div class="hero-actions">
+                <!-- CHANGE BOOKING LINK -->
+                <a href="#book" class="btn">Book Appointment</a>
+                
+                <!-- CHANGE PHONE NUMBER -->
+                <div class="hero-contact">
+                    <i data-lucide="phone"></i>
+                    <a href="tel:+14372441471">(437) 244-1471</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section class="services" id="services">
+        <div class="section-header reveal">
+            <h2>Our Services</h2>
+            <p>We offer a full menu of premium grooming services tailored to your style and needs.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card reveal">
+                <i data-lucide="scissors" class="service-icon" width="40" height="40"></i>
+                <!-- CHANGE SERVICE DETAILS -->
+                <h3>Classic Haircut</h3>
+                <p>A tailored haircut starting with a consultation, precision cut, and finished with professional styling.</p>
+                <div class="service-price">$45</div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card reveal">
+                <i data-lucide="scissors-line-dashed" class="service-icon" width="40" height="40"></i>
+                <!-- CHANGE SERVICE DETAILS -->
+                <h3>Skin Fade</h3>
+                <p>Flawless transition down to the skin. Includes hot towel neck shave and styling.</p>
+                <div class="service-price">$50</div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card reveal">
+                <i data-lucide="user" class="service-icon" width="40" height="40"></i>
+                <!-- CHANGE SERVICE DETAILS -->
+                <h3>Beard Trim & Sculpt</h3>
+                <p>Detailed beard shaping, line-up with straight razor, and beard oil application.</p>
+                <div class="service-price">$30</div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card reveal">
+                <i data-lucide="droplet" class="service-icon" width="40" height="40"></i>
+                <!-- CHANGE SERVICE DETAILS -->
+                <h3>Hot Towel Shave</h3>
+                <p>Traditional straight razor shave with essential oils, hot lather, and relaxing hot towels.</p>
+                <div class="service-price">$40</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT / BARBER SECTION ================= -->
+    <section class="about" id="about">
+        <div class="about-content reveal" style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <img src="https://i.postimg.cc/Pfwqb9PK/Screenshot-2026-03-17-at-1-34-43-AM.png" alt="Poison Barbershop Team" style="width: 100%; height: auto; margin-bottom: 40px; border-radius: 8px;">
+            <!-- CHANGE BARBER DETAILS -->
+            <h2>About Us</h2>
+            <p>Poison Barbershop provides exceptional grooming services for men of all ages. Our skilled barbers specialize in haircuts, shaves, beard trims, and other grooming services, using only the highest quality tools and products. Our shop has a welcoming, laid-back atmosphere with a retro-inspired interior that gives off a vintage vibe.</p>
+            <p>We offer a retail section where we sell grooming products to help our clients maintain their look at home. At Poison Barbershop, we strive to build long-term relationships with our clients by providing exceptional service and fostering a sense of community. We believe that grooming should be a ritual, not a chore, and we are committed to making each visit to our shop an enjoyable and memorable experience.</p>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY SECTION ================= -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <h2>The Gallery</h2>
+            <p>Recent work from the chair. Precision fades, classic contours, and sharp beards.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- CHANGE GALLERY IMAGES (Update src URLs) -->
+            <div class="gallery-item reveal">
+                <img src="https://i.postimg.cc/tgjQFvnH/Screenshot-2026-03-17-at-12-59-26-AM.png" alt="Haircut 1">
+                <a href="https://www.instagram.com/poisonbarbershopp" target="_blank" rel="noopener noreferrer" class="gallery-overlay"><i data-lucide="instagram" width="48" height="48"></i></a>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://i.postimg.cc/ncy6tSkC/Screenshot-2026-03-17-at-12-58-57-AM.png" alt="Haircut 2">
+                <a href="https://www.instagram.com/poisonbarbershopp" target="_blank" rel="noopener noreferrer" class="gallery-overlay"><i data-lucide="instagram" width="48" height="48"></i></a>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://i.postimg.cc/sXgLJkVH/Screenshot-2026-03-17-at-1-14-33-AM.png" alt="Haircut 3">
+                <a href="https://www.instagram.com/poisonbarbershopp" target="_blank" rel="noopener noreferrer" class="gallery-overlay"><i data-lucide="instagram" width="48" height="48"></i></a>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://i.postimg.cc/cCK5pftj/Screenshot-2026-03-17-at-1-12-57-AM.png" alt="Haircut 4">
+                <a href="https://www.instagram.com/poisonbarbershopp" target="_blank" rel="noopener noreferrer" class="gallery-overlay"><i data-lucide="instagram" width="48" height="48"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS SECTION ================= -->
+    <section class="testimonials" id="reviews">
+        <div class="section-header reveal">
+            <h2>Client Reviews</h2>
+            <p>Don't just take our word for it.</p>
+        </div>
+
+        <div class="test-grid">
+            <!-- Review 1 -->
+            <div class="test-card reveal">
+                <div class="stars">
+                    <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                </div>
+                <p class="test-text">"Amazing customer service professional friendly highly recommended.👌🏼"</p>
+                <div class="test-author">Negin Khaleghi</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">7 reviews • 3 days ago</div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="test-card reveal">
+                <div class="stars">
+                    <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                </div>
+                <p class="test-text">"One of the best barber shops in the area. Excellent service, clean environment, and great attention to detail. The haircut was exactly what I asked for. Highly recommended."</p>
+                <div class="test-author">Behnam Shabanian</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">3 reviews • a month ago</div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="test-card reveal">
+                <div class="stars">
+                    <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                </div>
+                <p class="test-text">"It was a great experience, fully inclusive, they took great care of me and everyone is very kind and accommodating with"</p>
+                <div class="test-author">Ayaan Rana</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">2 reviews • a month ago</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BOOKING CTA SECTION ================= -->
+    <section class="booking-cta reveal" id="book">
+        <h2>Ready for an Upgrade?</h2>
+        <p>Book your appointment today. Walk-ins welcome, appointments preferred.</p>
+        <!-- CHANGE BOOKING LINK -->
+        <a href="#" class="btn">Book Now Online</a>
+    </section>
+
+    <!-- ================= LOCATION & HOURS SECTION ================= -->
+    <section class="location" id="location">
+        <div class="loc-info reveal">
+            <h3>Visit The Shop</h3>
+            
+            <div class="info-block">
+                <i data-lucide="map-pin" width="30" height="30"></i>
+                <div>
+                    <h4>Location</h4>
+                    <!-- CHANGE ADDRESS -->
+                    <p>7368 Yonge St #7a<br>Thornhill, ON L4J 8H9<br><span style="font-size: 0.9em; color: var(--text-muted);">Areas served: Toronto</span></p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <i data-lucide="clock" width="30" height="30"></i>
+                <div>
+                    <h4>Hours</h4>
+                    <!-- CHANGE HOURS -->
+                    <p>Tuesday - Saturday: 10 a.m. – 8 p.m.<br>Sunday: 11 a.m. – 6 p.m.<br>Monday: Closed</p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <i data-lucide="phone" width="30" height="30"></i>
+                <div>
+                    <h4>Contact</h4>
+                    <!-- CHANGE PHONE -->
+                    <p>(437) 244-1471</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="loc-map reveal">
+            <!-- CHANGE GOOGLE MAPS EMBED LINK (src property) -->
+            <iframe src="https://maps.google.com/maps?q=7368%20Yonge%20St%20%237a%2C%20Thornhill%2C%20ON%20L4J%208H9&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-content">
+            <!-- CHANGE LOGO TEXT -->
+            <a href="#" class="logo">POISON <span>BARBERSHOP</span></a>
+            
+            <div class="social-links">
+                <!-- CHANGE SOCIAL LINKS -->
+                <a href="https://www.instagram.com/poisonbarbershopp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            </div>
+        </div>
+        
+        <!-- CHANGE COPYRIGHT TEXT -->
+        <div class="copyright">
+            &copy; <span id="year"></span> Poison Barbershop. All rights reserved. Template customized for premium grooming.
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Dynamic Copyright Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 3. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 4. Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 5. Scroll Reveal Animations (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('active');
+                // Optional: Stop observing once revealed
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+    </script>
+</body>
+</html>
